@@ -16,7 +16,7 @@
   "features": [
     {
       "title": "Chat and call",
-      "text": "A chat that stays open between sessions, and a call with voice and video when you want one. Step into a side conversation and come back, or pop the call out into its own window.",
+      "text": "A chat that stays open between sessions, and a call with voice and video when you want one. Pop the call out into its own window.",
       "image": "/assets/products/chameleon/chat-call.svg"
     },
     {
@@ -26,7 +26,7 @@
     },
     {
       "title": "Planner",
-      "text": "The plan laid out day by day: what you know, what your options are, what you have decided. In a trip it is the Itinerary, in a campaign the Campaign planner.",
+      "text": "The plan day by day: what you know, your options, what you decided. In a trip it is the Itinerary, in a campaign the Campaign planner.",
       "image": "/assets/products/chameleon/plan.svg"
     },
     {
@@ -176,7 +176,7 @@
       "statusLabel": "In private beta",
       "art": 2,
       "title": "Gaming",
-      "summary": "One space for each campaign, with side conversations for whispers and a calendar for session nights. For a stream, every player is an OBS source: their camera on a clear background, with a border that lights up when they talk.",
+      "summary": "One space for each campaign, with side conversations for whispers and a calendar for session nights. For a stream, every player is an OBS source on a clear background.",
       "image": "/assets/products/chameleon/dice.svg",
       "points": [
         "A chat that stays open between sessions",
@@ -460,5 +460,39 @@
     }
   ],
   "featuresTitle": "The modules",
-  "featuresLead": "Every space turns on the modules it needs. Chat and calls are always there, and the rest sit beside them."
+  "featuresLead": "Every space turns on the modules it needs. Chat and calls are always there, and the rest sit beside them.",
+  "galleryTitle": "A look inside",
+  "galleryLead": "A demo trip with made-up people, so you can see how a space fits together.",
+  "gallery": [
+    {
+      "url": "/assets/products/chameleon/shot-decisions.webp",
+      "caption": "The Itinerary decisions view with two polls and a list of tasks, beside the chat and the trip files",
+      "title": "See what is still open",
+      "text": "Open polls and the tasks due before the trip sit in one list, so you can see what we still need to decide."
+    },
+    {
+      "url": "/assets/products/chameleon/shot-space.webp",
+      "caption": "A trip space with the call column and chat on the left, the day by day itinerary in the middle and files on the right",
+      "title": "One space for it",
+      "text": "The call column, the chat, the day plan and your files share one screen, so you can talk about the plan while you look at it."
+    },
+    {
+      "url": "/assets/products/chameleon/shot-bookings.webp",
+      "caption": "The Itinerary bookings view listing two stays and the journeys between them",
+      "title": "Every booking in order",
+      "text": "Stays and journeys are listed with their dates, and booking references where we have them."
+    },
+    {
+      "url": "/assets/products/chameleon/shot-calendar.webp",
+      "caption": "A month calendar with trip stages shaded and an agenda of upcoming events and tasks",
+      "title": "The month at once",
+      "text": "The calendar shows the stages of the trip, what happens each day and what is due next."
+    },
+    {
+      "url": "/assets/products/chameleon/shot-space-light.webp",
+      "caption": "The same trip space in light mode",
+      "title": "Light or dark",
+      "text": "Here is the same space in light mode."
+    }
+  ]
 }
