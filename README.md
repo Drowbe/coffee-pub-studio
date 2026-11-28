@@ -23,4 +23,6 @@ Enable it once per clone: `git config core.hooksPath .githooks`.
 
 ## Brand kit
 
-Run `python -I brand/build_kit.py` to rebuild `brand-kit/` and the zip, then copy `assets/brand/` and `downloads/` into `site/`.
+Run `python -I brand/build_kit.py` to rebuild `brand-kit/` and the zip. It also renders the Showrunner app icons and copies the site's PNGs,
+app icons and zip into `site/`. Add `--live` to update the live web root (`../site` from this folder) as well. SVG copies and favicons
+in `assets/brand/` are still copied by hand.

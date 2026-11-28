@@ -1,6 +1,8 @@
-"""Build the Coffee Pub brand kit: SVG masters, PNG sizes, vector PDFs, icons, README.
-Run:  python -I build_kit.py      (needs fontTools, PyMuPDF, Pillow)"""
-import os, re, io, shutil, zipfile
+"""Build the Coffee Pub brand kit: SVG masters, PNG sizes, vector PDFs, icons, app icons, README.
+Run:  python -I build_kit.py          (needs fontTools, PyMuPDF, Pillow)
+      python -I build_kit.py --live   also updates the live site (../../site)
+Always publishes the site's PNGs, app icons and zip download to ../site."""
+import os, re, io, sys, shutil, zipfile, subprocess
 import fitz
 from PIL import Image
 from fontTools.ttLib import TTFont
@@ -98,6 +100,20 @@ def render(svg_text, width_px, transparent=True, bg=None):
     return pix.tobytes('png')
 
 
+def render_on(svg_text, width_px, bg):
+    """Opaque PNG: the artwork on a brand background with BG_PAD units of clear space on every side."""
+    w, h = (float(v) for v in re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', svg_text).groups())
+    w, h = w + 2 * BG_PAD, h + 2 * BG_PAD
+    padded = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %g %g" width="%g" height="%g">'
+              '<g transform="translate(%d %d)">%s</g></svg>' % (w, h, w, h, BG_PAD, BG_PAD, inner(svg_text)))
+    art = Image.open(io.BytesIO(render(padded, width_px))).convert('RGBA')
+    flat = Image.new('RGBA', art.size, bg)   # composite, so edge pixels are exactly the background colour
+    flat.alpha_composite(art)
+    buf = io.BytesIO()
+    flat.convert('RGB').save(buf, format='PNG', optimize=True)
+    return buf.getvalue()
+
+
 def pdf(svg_text):
     doc = fitz.open(stream=svg_text.encode('utf-8'), filetype='svg')
     return doc.convert_to_pdf()
@@ -105,6 +121,19 @@ def pdf(svg_text):
 
 MARK_SIZES = [16, 24, 32, 48, 56, 64, 96, 112, 128, 192, 224, 256, 448, 512, 896, 1024, 2048, 4096]
 LOCK_WIDTHS = [240, 480, 960, 1920, 3840]
+SITE_MARK_SIZES = [56, 112, 512, 1024]   # linked from /design-system
+SITE_LOCK_WIDTHS = [960, 1920]
+BG_PAD = 28                              # half a mark; the lockup spec asks for at least a quarter
+ON = {  # variant: (file name part, brand background it is meant to sit on)
+    '': ('cream', CREAM),
+    '-dark': ('navy', DNAVY),
+    '-navy': ('cream', CREAM),
+    '-white': ('navy', DNAVY),
+}
+BG_MARK_SIZES = [112, 224, 448, 512, 896, 1024, 2048]   # canvas px; multiples of 112 are crisp
+BG_LOCK_WIDTHS = [480, 960, 1920, 3840]
+SITE_BG_MARK_SIZES = [112, 512, 1024]
+SITE_BG_LOCK_WIDTHS = [960, 1920]
 
 if os.path.isdir(KIT):
     shutil.rmtree(KIT)
@@ -127,6 +156,13 @@ for key, (third, srckey) in NAMES.items():
             write(os.path.join(KIT, 'png', 'mark', '%s-mark%s-%d.png' % (base, suf, s)), render(mk, s), 'wb')
         for w in LOCK_WIDTHS:
             write(os.path.join(KIT, 'png', 'lockup', '%s-lockup%s-%d.png' % (base, suf, w)), render(lk, w), 'wb')
+        on, bg = ON[suf]
+        for s in BG_MARK_SIZES:
+            write(os.path.join(KIT, 'png', 'mark-on-background', '%s-mark%s-on-%s-%d.png' % (base, suf, on, s)),
+                  render_on(mk, s, bg), 'wb')
+        for w in BG_LOCK_WIDTHS:
+            write(os.path.join(KIT, 'png', 'lockup-on-background', '%s-lockup%s-on-%s-%d.png' % (base, suf, on, w)),
+                  render_on(lk, w, bg), 'wb')
 
 # app and favicon icons: Studio mark on a cream tile (light) with padding
 studio = open(os.path.join(KIT, 'svg', 'coffee-pub-studio-mark.svg'), encoding='utf-8').read()
@@ -141,6 +177,10 @@ imgs[-1].save(buf, format='ICO', sizes=[(16, 16), (32, 32), (48, 48), (64, 64), 
 write(os.path.join(KIT, 'icons', 'favicon.ico'), buf.getvalue(), 'wb')
 shutil.copy(os.path.join(KIT, 'svg', 'coffee-pub-studio-mark.svg'), os.path.join(KIT, 'icons', 'favicon.svg'))
 
+# Showrunner app icons: built from the SVGs above, then included in the kit
+subprocess.run([sys.executable, '-I', os.path.join(B, 'build_app_assets.py')], check=True)
+shutil.copytree(os.path.join(B, 'app-assets', 'showrunner'), os.path.join(KIT, 'app', 'showrunner'))
+
 readme = '''# Coffee Pub brand kit (draft, Tile Quartet)
 
 Four marks: Coffee Pub Studio, Chameleon, Showrunner, Gaming (the Foundry module collection).
@@ -150,13 +190,19 @@ Four marks: Coffee Pub Studio, Chameleon, Showrunner, Gaming (the Foundry module
 - `pdf/` the same artwork as vector PDFs, for print.
 - `png/mark/` marks at 16, 24, 32, 48, 56, 64, 96, 112, 128, 192, 224, 256, 448, 512, 896, 1024, 2048, 4096 px (transparent).
 - `png/lockup/` lockups at 240, 480, 960, 1920, 3840 px wide (transparent).
+- `png/mark-on-background/` marks on a solid brand background, square, at 112, 224, 448, 512, 896, 1024, 2048 px.
+- `png/lockup-on-background/` lockups on a solid brand background at 480, 960, 1920, 3840 px wide.
+  File names say which background (`-on-cream`, `-on-navy`). Clear space is half the mark's width on every side.
 - `icons/` favicon.ico, favicon.svg, apple-touch-icon.png (180), icon-192.png, icon-512.png.
+- `app/showrunner/` the Showrunner desktop app icons (light and dark app icon, black and white mark, tray images), SVG and PNG. See its README.txt.
 
 ## Variants (suffix)
 - none: full colour for light backgrounds (cream or white).
 - `-dark`: full colour for navy backgrounds (#0E1A2B).
 - `-navy`: one colour, navy #14243B, for print and stamps.
 - `-white`: one colour, white, for photos and dark backgrounds.
+
+Solid-background files use cream #FBF6EC for the light and `-navy` versions, and dark navy #0E1A2B for the `-dark` and `-white` versions.
 
 ## Crisp sizes
 The marks sit on whole pixels at 56 px and its multiples (56, 112, 224, 448, 896). Prefer those on screens. Everything else is fine, just very slightly softer.
@@ -180,3 +226,28 @@ with zipfile.ZipFile(zp, 'w', zipfile.ZIP_DEFLATED) as z:
             z.write(full, os.path.join('coffee-pub-brand-kit', os.path.relpath(full, KIT)))
 n = sum(len(f) for _, _, f in os.walk(KIT))
 print('files', n, 'zip KB', os.path.getsize(zp) // 1024)
+
+# publish the site copies
+sites = [os.path.join(B, '..', 'site')]
+if '--live' in sys.argv:
+    sites.append(os.path.join(B, '..', '..', 'site'))
+wanted = [('mark', s) for s in SITE_MARK_SIZES] + [('lockup', w) for w in SITE_LOCK_WIDTHS]
+for site in sites:
+    png = os.path.join(site, 'assets', 'brand', 'png')
+    os.makedirs(png, exist_ok=True)
+    for key in NAMES:
+        for suf in VARIANTS:
+            for kind, size in wanted:
+                name = 'coffee-pub-%s-%s%s-%d.png' % (key, kind, suf, size)
+                shutil.copyfile(os.path.join(KIT, 'png', kind, name), os.path.join(png, name))
+            on = ON[suf][0]
+            for kind, size in [('mark', s) for s in SITE_BG_MARK_SIZES] + [('lockup', w) for w in SITE_BG_LOCK_WIDTHS]:
+                name = 'coffee-pub-%s-%s%s-on-%s-%d.png' % (key, kind, suf, on, size)
+                shutil.copyfile(os.path.join(KIT, 'png', kind + '-on-background', name), os.path.join(png, name))
+    shutil.copytree(os.path.join(B, 'app-assets', 'showrunner'),
+                    os.path.join(site, 'assets', 'brand', 'app', 'showrunner'), dirs_exist_ok=True)
+    dl = os.path.join(site, 'downloads', 'coffee-pub-brand-kit.zip')
+    os.makedirs(os.path.dirname(dl), exist_ok=True)
+    shutil.copyfile(zp, dl + '.tmp')
+    os.replace(dl + '.tmp', dl)
+    print('published to', os.path.normpath(site))

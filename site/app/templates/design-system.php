@@ -67,12 +67,24 @@ $contrast = [
           <?php foreach ([112, 56, 28, 16] as $z): ?><img src="<?= $brand . $k ?>-mark-dark.svg" width="<?= $z ?>" height="<?= $z ?>" alt=""><?php endforeach; ?>
         </div>
       </div>
-      <p class="kit-links">
-        Mark: <a href="<?= $brand . $k ?>-mark.svg">SVG</a> &middot; <a href="<?= $brand . $k ?>-mark-dark.svg">SVG (dark)</a> &middot;
-        <a href="/assets/brand/png/coffee-pub-<?= $k ?>-mark-1024.png">PNG 1024</a> &middot; <a href="/assets/brand/png/coffee-pub-<?= $k ?>-mark-112.png">PNG 112</a>
-        &nbsp;|&nbsp; Lockup: <a href="<?= $brand . $k ?>-lockup.svg">SVG</a> &middot; <a href="<?= $brand . $k ?>-lockup-dark.svg">SVG (dark)</a> &middot;
-        <a href="/assets/brand/png/coffee-pub-<?= $k ?>-lockup-960.png">PNG 960</a>
-      </p>
+      <?php foreach (['' => ['Light', 'cream'], '-dark' => ['Dark', 'navy'], '-navy' => ['One colour, navy', 'cream'], '-white' => ['One colour, white', 'navy']] as $v => [$vname, $on]): ?>
+        <p class="kit-links">
+          <strong><?= $vname ?></strong><br>
+          Transparent &mdash;
+          Mark: <a href="<?= $brand . $k ?>-mark<?= $v ?>.svg" download>SVG</a><?php foreach ([1024, 512, 112, 56] as $z): ?> &middot; <a href="/assets/brand/png/coffee-pub-<?= $k ?>-mark<?= $v ?>-<?= $z ?>.png" download>PNG <?= $z ?></a><?php endforeach; ?>
+          &nbsp;|&nbsp; Lockup: <a href="<?= $brand . $k ?>-lockup<?= $v ?>.svg" download>SVG</a><?php foreach ([1920, 960] as $z): ?> &middot; <a href="/assets/brand/png/coffee-pub-<?= $k ?>-lockup<?= $v ?>-<?= $z ?>.png" download>PNG <?= $z ?></a><?php endforeach; ?><br>
+          On <?= $on ?> background &mdash;
+          Mark: <?php foreach ([1024, 512, 112] as $i => $z): ?><?= $i ? ' &middot; ' : '' ?><a href="/assets/brand/png/coffee-pub-<?= $k ?>-mark<?= $v ?>-on-<?= $on ?>-<?= $z ?>.png" download>PNG <?= $z ?></a><?php endforeach; ?>
+          &nbsp;|&nbsp; Lockup: <?php foreach ([1920, 960] as $i => $z): ?><?= $i ? ' &middot; ' : '' ?><a href="/assets/brand/png/coffee-pub-<?= $k ?>-lockup<?= $v ?>-on-<?= $on ?>-<?= $z ?>.png" download>PNG <?= $z ?></a><?php endforeach; ?>
+        </p>
+      <?php endforeach; ?>
+      <?php if ($k === 'showrunner'): $app = '/assets/brand/app/showrunner/'; ?>
+        <?php foreach (['app-icon' => ['App icon, light', [1024]], 'app-icon-dark' => ['App icon, dark', [1024]], 'mark-black' => ['App mark, black', [1024, 512, 256, 128]], 'mark-white' => ['App mark, white', [1024, 512, 256, 128]]] as $f => [$label, $sizes]): ?>
+          <p class="kit-links">
+            <strong><?= $label ?></strong> &mdash; <a href="<?= $app . $f ?>.svg" download>SVG</a><?php foreach ($sizes as $z): ?> &middot; <a href="<?= $app . $f ?>-<?= $z ?>.png" download>PNG <?= $z ?></a><?php endforeach; ?>
+          </p>
+        <?php endforeach; ?>
+      <?php endif; ?>
     <?php endforeach; ?>
 
     <h3 style="margin-top:56px">Construction</h3>
@@ -92,8 +104,8 @@ $contrast = [
     <h3 style="margin-top:56px">What is in the kit</h3>
     <div class="cols">
       <div class="panel"><h3>Vector</h3><p>SVG masters and PDFs for print, in light, dark, all-navy and all-white. Text is outlined, so no fonts are needed.</p></div>
-      <div class="panel"><h3>PNG</h3><p>Transparent PNGs from 16 to 4096 px for marks and 240 to 3840 px wide for lockups, with extra steps at multiples of 56.</p></div>
-      <div class="panel"><h3>Icons</h3><p>favicon.ico, favicon.svg, a 180 px Apple touch icon, and 192 and 512 px app icons on a cream tile.</p></div>
+      <div class="panel"><h3>PNG</h3><p>All four versions as transparent PNGs, from 16 to 4096 px for marks and 240 to 3840 px wide for lockups, with extra steps at multiples of 56. Each also comes on a solid background, cream (#FBF6EC) or dark navy (#0E1A2B), with half a mark of clear space around it.</p></div>
+      <div class="panel"><h3>Icons</h3><p>favicon.ico, favicon.svg, a 180 px Apple touch icon, and 192 and 512 px app icons on a cream tile. The Showrunner desktop app icons are included too.</p></div>
     </div>
 
     <h2 id="colour" class="ds-h">Colour</h2>
