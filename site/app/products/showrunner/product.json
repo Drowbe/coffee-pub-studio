@@ -10,14 +10,14 @@
   "app": true,
   "category": "Streaming",
   "status": "stable",
-  "tagline": "Feed OBS the sources, audio, video and metadata for a streamed game.",
-  "pitch": "A desktop app that gets your game, your players and your cues into OBS, and keeps them there. OBS still does the streaming and recording; Showrunner does the setup and the cueing.",
-  "description": "A standalone macOS and Windows app that wraps any web page in a fixed-size window so OBS can capture it as its own source, keeps those sources cropped, pointed and in sync, and lets Foundry modules cue OBS actions.",
+  "tagline": "Feed OBS the sources, audio, video and metadata for a streamed game, podcast or review.",
+  "pitch": "A desktop app that gets your windows, your players and your cues into OBS, and keeps them there. It suits a tabletop session, a game livestream, a podcast or a product review, each saved as its own profile. A built-in teleprompter can even run the show from your script. OBS still does the streaming and recording; Showrunner does the setup and the cueing.",
+  "description": "A standalone macOS and Windows app that wraps any web page in a fixed-size window so OBS can capture it as its own source, keeps those sources cropped, pointed and in sync, saves each kind of recording as a profile, and lets cues from a script or from Foundry modules trigger OBS actions. It includes a presenter-only teleprompter.",
   "download": "https://github.com/Drowbe/coffee-pub-showrunner/releases",
-  "appVersion": "0.3.2",
+  "appVersion": "0.4.8",
   "downloads": [
-    {"os": "macOS", "label": "Download for macOS", "url": "https://github.com/Drowbe/coffee-pub-showrunner/releases/download/v0.3.2/Coffee.Pub.Showrunner-0.3.2-universal.dmg"},
-    {"os": "Windows", "label": "Download for Windows", "url": "https://github.com/Drowbe/coffee-pub-showrunner/releases/download/v0.3.2/Coffee.Pub.Showrunner.Setup.0.3.2.exe", "note": "We tested Windows on real hardware with an earlier release and it worked. We have not yet re-checked 0.3.2 on Windows. Check the known issues page if a window misbehaves."}
+    {"os": "macOS", "label": "Download for macOS", "url": "https://github.com/Drowbe/coffee-pub-showrunner/releases/download/v{version}/Coffee.Pub.Showrunner-{version}-universal.dmg"},
+    {"os": "Windows", "label": "Download for Windows", "url": "https://github.com/Drowbe/coffee-pub-showrunner/releases/download/v{version}/Coffee.Pub.Showrunner.Setup.{version}.exe", "note": "We tested Windows on real hardware with an earlier release and it worked. We have not yet confirmed the latest release on Windows. Check the known issues page if a window misbehaves."}
   ],
   "platforms": "macOS and Windows",
   "fallbackVersion": null,
@@ -28,8 +28,14 @@
     {"title": "Clean window capture", "text": "Borderless windows with a slim bar of their own, sized to the exact pixels you set. Linked OBS sources crop the bar away, so OBS sees only the page."},
     {"title": "Sources that stay put", "text": "Stable window names keep OBS pointed at the right window after every launch, so you never re-pick a window. Rendering is never throttled behind other windows."},
     {"title": "Named regions", "text": "Draw a rectangle on a snapshot, or name a CSS selector, and Showrunner creates a cropped OBS source and keeps the crop current."},
-    {"title": "Players as sources", "text": "Sign in to your party's voice and video server and publish each player as their own OBS Browser Source with one click."},
-    {"title": "Automations", "text": "Foundry modules such as Herald can report that combat started or a scene changed, and a rule turns that into an OBS action: switch scene, show or hide a source, start or stop recording or streaming."},
+    {"title": "Players as sources", "text": "Sign in to your party's voice and video server and publish each player as their own OBS Browser Source with one click. Each person gets a Participant source and a Character source, and each new Participant source gets a standard filter chain (noise suppression, compressor and limiter)."},
+    {"title": "Audio leveling", "text": "Everyone at the same volume without touching a fader. Calibrate listens while everyone talks, then sets each person's OBS volume to one target level. Auto level keeps it there during the session. This works on the Participant sources for your Chameleon players, not on other sources."},
+    {"title": "Profiles", "text": "A profile is a saved setup for one kind of recording: its windows, session fields, filename format, scripts, Automations rules and Chameleon settings. Use one for a tabletop session, a game livestream, a podcast or a product review, and switch between them from the picker at the top of the sidebar."},
+    {"title": "OBS follows the profile", "text": "A profile can switch OBS to its own OBS profile (stream key, encoder, recording path) and scene collection. It is off until a profile opts in, and Showrunner will not switch OBS while you are recording or streaming."},
+    {"title": "Automations", "text": "Cues from your script, or Foundry modules such as Herald reporting that combat started or a scene changed, are events, and a rule turns each one into an action: switch scene, show or hide a source, start or stop recording or streaming, or mute, unmute and set the volume of any audio source."},
+    {"title": "Teleprompter", "text": "A presenter-only window that shows your Markdown script and never appears on stream. Scroll by hand or at a set speed, and set the text size, width and line spacing. Mirror the text for a beam-splitter prompter. A reading line marks your place, and you can edit the script right in the window."},
+    {"title": "The script runs the show", "text": "A heading, or a line like <!-- cue: Be Right Back -->, fires an Automations event when the reading line passes it. A rule set listening for that event can switch scenes, show or hide sources, start or stop recording or send a notification. Create rule in the editor makes the rule set for you, and rule sets can start, pause or speed up the scroll and load the next script."},
+    {"title": "Backups", "text": "Showrunner copies your settings automatically before an update changes their format. You can also back up on demand and restore with one click."},
     {"title": "Edge dock", "text": "Park windows under a slim strip at the screen edge to get them out of the way while OBS keeps capturing them. Hover for thumbnails, with Start, Stop and Sync shortcuts."},
     {"title": "Session groups", "text": "Windows in the same group share one login, so you sign in once. Windows in different groups stay separate."},
     {"title": "YouTube upload", "text": "Optionally upload the finished recording to your own YouTube channel, with the title and description you set for the session. Off until you connect your own Google Cloud project."}
@@ -37,7 +43,7 @@
   "steps": [
     "Download the installer for your computer from the latest release and open it. The builds are not code-signed, so macOS and Windows each show a one-time warning.",
     "Open the control panel, add a window (up to five) with a label and a URL, such as your game canvas and a stream-facing view.",
-    "Connect to OBS from the Session tab so Showrunner creates the sources and keeps them pointed at your windows."
+    "Connect to OBS from the Recording section in the sidebar so Showrunner creates the sources and keeps them pointed at your windows."
   ],
   "needs": [
     "macOS 12 or newer (Apple Silicon or Intel), or Windows 10 or newer (x64)",
@@ -45,24 +51,31 @@
   ],
   "firstLaunch": [
     "macOS: right-click the app in Applications, choose Open, then Open again in the dialog.",
-    "Windows: when SmartScreen says Windows protected your PC, click More info, then Run anyway."
+    "Windows: when SmartScreen says Windows protected your PC, click More info, then Run anyway.",
+    "Updating from an earlier version: the first launch converts your settings to the new format and makes an automatic backup first."
   ],
   "docs": [
     {"title": "Getting started", "page": "userguide-getting-started"},
     {"title": "Windows, settings and the edge dock", "page": "userguide-settings"},
     {"title": "Windows and regions as OBS sources", "page": "userguide-obs"},
+    {"title": "Teleprompter", "page": "userguide-teleprompter"},
     {"title": "Players in OBS", "page": "userguide-chameleon"},
     {"title": "Automations API", "page": "api-automations"},
     {"title": "Known issues", "page": "known-issues"}
   ],
   "gallery": [
-    {"url": "/assets/products/showrunner/showrunner-wide-obs-live.webp", "title": "The scene, wired up", "text": "This is an OBS scene after Showrunner has set it up: the live game, two regions and the players all arrive as sources. There is nothing to pick or crop by hand.", "caption": "Showrunner keeps the OBS scene wired up: the live game, regions and players as sources."},
-    {"url": "/assets/products/showrunner/showrunner-wide-window.webp", "title": "One window, one source", "text": "Each page you want on stream gets its own window with an exact size, a session group and launch options. OBS captures the page without the title bar, so what you set is what viewers see.", "caption": "Each app window is its own OBS source."},
-    {"url": "/assets/products/showrunner/showrunner-wide-regions.webp", "title": "Split a window up", "text": "You can cut a window into regions, either by drawing a rectangle or by naming a CSS selector. A chat feed or a stats panel then becomes its own OBS source that you can place anywhere in a scene.", "caption": "Split a window into regions, each its own OBS source."},
-    {"url": "/assets/products/showrunner/showrunner-wide-chameleon.webp", "title": "Players in one click", "text": "Once you're signed in to Chameleon, your room's members and participants are listed here. One click adds a player to OBS as a source, so you're not building player tiles by hand.", "caption": "Chameleon: your room, members and participants, ready to add to OBS."},
-    {"url": "/assets/products/showrunner/showrunner-wide-connections.webp", "title": "Everything at a glance", "text": "The Configuration tab shows whether OBS, Chameleon, Automations and YouTube are connected, and has the recording, streaming and scene controls. You can run a session from one panel.", "caption": "Connections, OBS controls and scenes at a glance."},
-    {"url": "/assets/products/showrunner/showrunner-edge-dock-live.webp", "title": "The edge dock", "text": "The dock keeps your windows parked at the screen edge while OBS keeps capturing them. You can hover for the recording and live timers, the current scene and a thumbnail of each window.", "caption": "The edge dock: hover for REC and LIVE timers, the current scene and a thumbnail of every window."},
-    {"url": "/assets/products/showrunner/showrunner-automations-youtube.webp", "title": "Cues and uploads", "text": "Foundry modules can send events that a rule turns into an OBS action, and finished recordings can upload to your own YouTube channel. You set both up once, and then they run from your rule sets.", "caption": "Automations server and YouTube upload, set up once and used by rule sets."}
+    {"url": "/assets/products/showrunner/showrunner-v7-window.webp", "title": "One window, one source", "text": "Each page you want on stream gets its own window with an exact size, a login group and launch options. OBS captures the page without the title bar, so what you set is what viewers see. You can also cut a window into regions.", "caption": "A game page captured by OBS as its own source."},
+    {"url": "/assets/products/showrunner/showrunner-v7-chameleon.webp", "title": "Players in one click", "text": "Once you're signed in to Chameleon, your room's people are listed here, each with a Participant and a Character source. One click adds a source to OBS, with audio filters added for you. Online, camera, mic and level show at a glance.", "caption": "Each person's Participant and Character in one box: online, camera, mic, level and room at a glance."},
+    {"url": "/assets/products/showrunner/showrunner-v7-audio.webp", "title": "Everyone at the same volume", "text": "Calibrate listens while everyone talks and sets each person's OBS volume to one target level. Auto level keeps them there during the session. It works on your Chameleon players' Participant sources.", "caption": "Calibrate everyone to one target level, or switch on Auto level and let Showrunner keep them there."},
+    {"url": "/assets/products/showrunner/showrunner-v7-profiles.webp", "title": "A profile for each kind of recording", "text": "A profile is a saved setup for one kind of recording: its windows, session fields, filename format, Automations rules and Chameleon settings. Switch from the picker at the top of the sidebar, and keep backups of your settings from the same page.", "caption": "A saved setup for each kind of recording."},
+    {"url": "/assets/products/showrunner/showrunner-v7-obs-profile.webp", "title": "OBS follows the profile", "text": "A profile can switch OBS to its own OBS profile (stream key, encoder, recording path) and scene collection. It is off until you turn it on for that profile, and Showrunner will not switch OBS while you are recording or streaming.", "caption": "OBS follows the profile: its OBS profile and scene collection."},
+    {"url": "/assets/products/showrunner/showrunner-v7-automations.webp", "title": "A cue becomes an action", "text": "A rule set runs a numbered sequence when its event arrives. This one pauses the teleprompter, sends a notification, waits ten seconds and starts scrolling again. Other steps switch scenes, show or hide sources and start or stop recording.", "caption": "Rule sets that run a numbered sequence when an event arrives, including teleprompter steps."},
+    {"url": "/assets/products/showrunner/showrunner-v7-youtube.webp", "title": "Upload when you stop", "text": "Connect your own YouTube channel once, and a rule set can upload the finished recording with the title and description you set for the session.", "caption": "Connect once, upload the recording from a rule set."},
+    {"url": "/assets/products/showrunner/showrunner-v4-obs-live.webp", "title": "The scene, wired up", "text": "This is an OBS scene after Showrunner has set it up: the live game window, two regions and the players all arrive as sources. There is nothing to pick or crop by hand.", "caption": "OBS with the Showrunner window source and Chameleon participants live."},
+    {"url": "/assets/products/showrunner/showrunner-v4-dock.webp", "title": "The edge dock", "text": "The dock keeps your windows parked at the screen edge while OBS keeps capturing them. Live thumbnails stay visible, with Start, Stop and Sync shortcuts.", "caption": "The dock keeps windows out of the way while live thumbnails stay visible."},
+    {"url": "/assets/products/showrunner/showrunner-v7-teleprompter-window.webp", "title": "The script runs the show", "text": "The teleprompter is a window for the presenter that shows your Markdown script. It is never an OBS source, so it stays off the stream. A thin reading line marks your place, and a status bar tells you what Showrunner is doing while you read.", "caption": "Teleprompter: the script, a cue on the reading line, and the rule set that is running."},
+    {"url": "/assets/products/showrunner/showrunner-v7-teleprompter-editor.webp", "title": "Cues you can see coming", "text": "Edit the script right in the window. A heading, or a cue line, is an event: the Events list shows each one, and Create rule makes a rule set that listens for it.", "caption": "Edit the script in place; the Events list turns each heading or cue into a rule set."},
+    {"url": "/assets/products/showrunner/showrunner-v7-teleprompter-scripts.webp", "title": "A script for each segment", "text": "Each profile keeps its own list of scripts, with one as the Start Up script. A rule set can load the next script when a cue ends the current one, so a show can run in segments.", "caption": "The profile's scripts: a Start Up script and the rest, in the order you choose."}
   ],
-  "note": "Coffee Pub Showrunner is free to download and use for now. It is proprietary, not open source: you can read the source, but you can't copy, redistribute or resell it. A later version may be paid, but a version you have already downloaded stays usable. We tested Windows on real hardware with an earlier release and it worked, but We have not yet re-checked 0.3.2 there, so check the Known issues page if a window misbehaves. This is a personal project, so back up your OBS profile before trying anything new."
+  "note": "Coffee Pub Showrunner is free to download and use for now. It is proprietary, not open source: you can read the source, but you can't copy, redistribute or resell it. A later version may be paid, but a version you have already downloaded stays usable. We tested Windows on real hardware with an earlier release and it worked, but we have not yet confirmed the latest release there, so check the Known issues page if a window misbehaves. This is a personal project, so back up your OBS profile before trying anything new."
 }
